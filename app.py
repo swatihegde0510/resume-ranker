@@ -2,6 +2,8 @@ import json
 import tempfile
 from datetime import datetime
 from pathlib import Path
+import os
+import subprocess
 
 import pandas as pd
 import streamlit as st
@@ -14,6 +16,14 @@ DEFAULT_IDS_PATH = "artifacts/candidate_ids.npy"
 DEFAULT_OUTPUT_DIR = "outputs"
 FINAL_OUTPUT_TOP_N = 100
 
+
+if not os.path.exists("artifacts/models"):
+    subprocess.run(
+        ["python", "preprocess.py", "--download-models"],
+        check=True
+    )
+
+import streamlit as st
 
 st.set_page_config(
     page_title="Resume Filter",
