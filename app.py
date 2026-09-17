@@ -1,4 +1,5 @@
 import json
+import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -19,9 +20,9 @@ FINAL_OUTPUT_TOP_N = 100
 
 if not os.path.exists("artifacts/models"):
     subprocess.run(
-        ["python", "preprocess.py", "--download-models"],
-        check=True
-    )
+    [sys.executable, "preprocess.py", "--download-models"],
+    check=True
+)
 
 import streamlit as st
 
